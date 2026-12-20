@@ -1,0 +1,84 @@
+name: OrbitSync CI
+on:
+  pull_request:
+    branches: [master, develop]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [master, 'release/*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source:
+    if: github.event_name == 'pull_request'
+    name: janus-branch-policy-${{ github.base_ref || 'non-pr' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - id: branch
+        uses: ArgoOak/Janus/actions/branch-name@1bffb32c81b1231ed005464edac1c436bc99dbc0
+      - id: origin
+        uses: ArgoOak/Janus/actions/pull-request-source@1bffb32c81b1231ed005464edac1c436bc99dbc0
+      - run: test "$BRANCH:$ORIGIN" = true:true
+        env:
+          BRANCH: ${{ steps.branch.outputs.can_proceed }}
+          ORIGIN: ${{ steps.origin.outputs.can_proceed }}
+
+  governance:
+    name: ${{ github.event_name == 'pull_request' && 'janus-governance' || 'non-pr-governance' }}
+    needs: source
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - id: title
+        uses: ArgoOak/Janus/actions/pull-request-title@1bffb32c81b1231ed005464edac1c436bc99dbc0
+      - id: commits
+        uses: ArgoOak/Janus/actions/commit-message@1bffb32c81b1231ed005464edac1c436bc99dbc0
+      - id: files
+        uses: ArgoOak/Janus/actions/files@1bffb32c81b1231ed005464edac1c436bc99dbc0
+      - run: test "$TITLE:$COMMITS:$FILES" = true:true:true
+        env:
+          TITLE: ${{ steps.title.outputs.can_proceed }}
+          COMMITS: ${{ steps.commits.outputs.can_proceed }}
+          FILES: ${{ steps.files.outputs.can_proceed }}
+
+  verify:
+    needs: [source, governance]
+    if: >-
+      !cancelled() && (github.event_name != 'pull_request' ||
+      (needs.source.result == 'success' && needs.governance.result == 'success'))
+    uses: ./.github/workflows/quality.yml
+
+  gate:
+    name: ${{ github.event_name == 'pull_request' && 'janus-quality' || 'orbitsync-build' }}
+    if: always()
+    needs: [source, governance, verify]
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Require explicit success
+        env:
+          SOURCE: ${{ needs.source.result }}
+          GOVERNANCE: ${{ needs.governance.result }}
+          VERIFY: ${{ needs.verify.result }}
+          PASSED: ${{ needs.verify.outputs.passed }}
+        run: |
+          set -eu
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            test "$SOURCE:$GOVERNANCE" = success:success
+          fi
+          test "$VERIFY:$PASSED" = success:true

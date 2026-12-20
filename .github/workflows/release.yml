@@ -1,0 +1,18 @@
+name: Published release audit
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  checks: read
+
+jobs:
+  audit:
+    if: github.repository == 'ArgoOak/OrbitSync'
+    uses: ArgoOak/Janus/.github/workflows/janus-release.yml@1bffb32c81b1231ed005464edac1c436bc99dbc0
+    with:
+      target_branch: ${{ vars.JANUS_TARGET_BRANCH }}
+      target_sha: ${{ vars.JANUS_TARGET_SHA }}
+      required_checks: '[{"name":"orbitsync-build","appId":"15368"}]'
+      locale: zh-CN
