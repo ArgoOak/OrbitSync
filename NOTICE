@@ -1,0 +1,12 @@
+OrbitSync
+Copyright (C) 2026 OrbitSync contributors
+
+Original OrbitSync code is offered under the GNU General Public License,
+version 3 only (SPDX identifier GPL-3.0-only). See LICENSE.
+The project is distributed without warranty as detailed in that license.
+
+The design mockups in docs/assets/ui/mockups are generated illustrations.
+They contain illustrative data. Review asset provenance before redistribution.
+References to third-party products describe integration plans. Their names
+and licenses belong to their respective owners. A component inventory and
+the applicable notices must accompany any release that bundles dependencies.
