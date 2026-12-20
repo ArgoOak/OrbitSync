@@ -42,6 +42,22 @@ class GateTests(unittest.TestCase):
         ok.update(DOCS_ALLOWED="true")
         self.assertTrue(self.gate("quality", **ok))
 
+    def test_rejected_source(self) -> None:
+        workflow = Path(".github/workflows/ci.yml").read_text(encoding="utf-8")
+        governance = workflow.split("\n  governance:\n", 1)[1].split("\n  verify:\n", 1)[0]
+        self.assertIn("    name: janus-governance\n", governance)
+        self.assertIn("    needs: source\n", governance)
+        self.assertFalse(
+            self.gate(
+                "ci",
+                GITHUB_EVENT_NAME="pull_request",
+                SOURCE="failure",
+                GOVERNANCE="skipped",
+                VERIFY="skipped",
+                PASSED="",
+            )
+        )
+
     def test_pr_gate(self) -> None:
         ok = dict.fromkeys(("SOURCE", "GOVERNANCE", "VERIFY"), "success")
         ok.update(PASSED="true", GITHUB_EVENT_NAME="pull_request")

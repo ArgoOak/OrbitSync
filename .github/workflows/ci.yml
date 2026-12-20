@@ -34,7 +34,8 @@ jobs:
           ORIGIN: ${{ steps.origin.outputs.can_proceed }}
 
   governance:
-    name: ${{ github.event_name == 'pull_request' && 'janus-governance' || 'non-pr-governance' }}
+    # A skipped job can expose an unevaluated name. Keep the ruleset context literal.
+    name: janus-governance
     needs: source
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
