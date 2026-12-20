@@ -99,8 +99,11 @@ def repository(files: set[str], release: bool) -> list[str]:
                 text = path.read_text(encoding="utf-8-sig")
                 if path.suffix == ".json":
                     json.loads(text)
-            except UnicodeError, json.JSONDecodeError:
-                errors.append(f"Invalid UTF-8 or JSON: {name!r}")
+            except UnicodeDecodeError as error:
+                errors.append(f"Invalid UTF-8 in {name!r} at byte {error.start}")
+                continue
+            except json.JSONDecodeError as error:
+                errors.append(f"Invalid JSON in {name!r} at {error.lineno}:{error.colno}")
                 continue
             if SENSITIVE.search(text) or re.search(r"^(?:<{7}|>{7}|\|{7})(?:\s|$)", text, re.M):
                 errors.append(f"Possible secret, local user path or conflict marker: {name!r}")

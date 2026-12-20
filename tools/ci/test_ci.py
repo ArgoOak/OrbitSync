@@ -41,6 +41,21 @@ class RepositoryTests(unittest.TestCase):
         self.assertTrue(path_errors({"src/.gitkeep", "src/tests/test.cpp"}, False))
         self.assertTrue(path_errors({"src/.gitkeep"}, True))
 
+    def test_invalid_utf8(self) -> None:
+        error = UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte")
+        with (
+            patch.object(Path, "is_file", return_value=True),
+            patch.object(Path, "read_text", side_effect=error),
+        ):
+            self.assertEqual(repository({"bad.md"}, False), ["Invalid UTF-8 in 'bad.md' at byte 0"])
+
+    def test_invalid_json(self) -> None:
+        with (
+            patch.object(Path, "is_file", return_value=True),
+            patch.object(Path, "read_text", return_value="{\ninvalid}"),
+        ):
+            self.assertEqual(repository({"bad.json"}, False), ["Invalid JSON in 'bad.json' at 2:1"])
+
     def test_links(self) -> None:
         files = {"README.md", "docs/README.md"}
         for dest, valid in (
