@@ -58,6 +58,9 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: core-inputs
@@ -67,7 +70,7 @@ jobs:
           EXPECTED: ${{ vars.JANUS_TARGET_SHA }}
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED"
-          python3 tools/ci/package_core.py
+          python tools/ci/package_core.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: core-delivery

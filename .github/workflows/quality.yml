@@ -23,8 +23,11 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
       - name: Inspect repository and distribution boundary
-        run: python3 tools/ci/check.py ${{ (inputs.candidate || github.base_ref == 'master') && 'release' || 'repository' }}
+        run: python tools/ci/check.py ${{ (inputs.candidate || github.base_ref == 'master') && 'release' || 'repository' }}
       - id: scope
         name: Classify the full merge diff including deletions
         env:
@@ -33,7 +36,7 @@ jobs:
         run: |
           if [[ "$DOCS_ALLOWED" == true ]]; then
             test "$(git rev-parse HEAD^1)" = "$BASE_SHA"
-            python3 tools/ci/check.py scope >> "$GITHUB_OUTPUT"
+            python tools/ci/check.py scope >> "$GITHUB_OUTPUT"
           else
             echo "windows=true" >> "$GITHUB_OUTPUT"
           fi
