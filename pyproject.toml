@@ -44,6 +44,10 @@ namespaces = false
 [tool.setuptools.dynamic]
 version = {file = "VERSION"}
 
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+addopts = "--strict-config --strict-markers"
+
 [tool.uv]
 default-groups = ["dev"]
 cache-keys = [
