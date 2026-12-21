@@ -3,6 +3,7 @@
 import hashlib
 import os
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -19,6 +20,7 @@ class RepositoryTests(unittest.TestCase):
     def test_require_full_build(self) -> None:
         for paths in (
             [],
+            ["uv.lock"],
             ["docs/a.md", "libs/code.cpp"],
             ["docs/tool.py"],
             [".github/workflows/ci.yml"],
@@ -35,6 +37,26 @@ class RepositoryTests(unittest.TestCase):
             self.assertTrue(path_errors({path}, False))
         self.assertTrue(SENSITIVE.search("ghp_" + "a" * 36))
         self.assertTrue(SENSITIVE.search("----" + "-BEGIN PRIVATE KEY-----"))
+
+    def test_portable_lock(self) -> None:
+        lock = tomllib.loads(Path("uv.lock").read_text(encoding="utf-8"))
+        for entry in lock["package"]:
+            with self.subTest(package=entry["name"]):
+                if entry["name"] == "orbitsync-engine":
+                    self.assertEqual(entry["source"], {"editable": "."})
+                    continue
+                self.assertEqual(entry["source"], {"registry": "https://pypi.org/simple"})
+                artifacts = list(entry.get("wheels", []))
+                if "sdist" in entry:
+                    artifacts.append(entry["sdist"])
+                self.assertTrue(artifacts)
+                for artifact in artifacts:
+                    self.assertTrue(artifact["url"].startswith("https://files.pythonhosted.org/"))
+                    self.assertRegex(artifact["hash"], r"^sha256:[0-9a-f]{64}$")
+
+    def test_lock_conflict(self) -> None:
+        with patch.object(Path, "read_text", return_value="<" * 7 + " HEAD"):
+            self.assertTrue(repository({"uv.lock"}, False))
 
     def test_placeholder_policy(self) -> None:
         self.assertFalse(path_errors({"src/.gitkeep"}, False))

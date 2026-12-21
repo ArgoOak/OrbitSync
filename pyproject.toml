@@ -14,6 +14,23 @@ dependencies = []
 [project.scripts]
 orbitsync-engine = "orbitsync_engine.cli:main"
 
+[dependency-groups]
+dev = [
+    {include-group = "test"},
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+    "clang-format==23.1.8",
+]
+test = ["pytest==9.2.0"]
+research = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "osqp==1.1.3",
+    "sgp4==2.27",
+    "skyfield==1.55",
+]
+benchmark = [{include-group = "research"}, {include-group = "test"}]
+
 [tool.setuptools]
 package-dir = {"" = "python/src"}
 
@@ -26,6 +43,7 @@ namespaces = false
 version = {file = "VERSION"}
 
 [tool.uv]
+default-groups = ["dev"]
 cache-keys = [
     {file = "pyproject.toml"},
     {file = "VERSION"},
