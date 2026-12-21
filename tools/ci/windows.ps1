@@ -28,7 +28,10 @@ if ($VcpkgRoot) {
 }
 Invoke-Checked cmake $configure
 Invoke-Checked cmake @('--build','--preset',$preset)
-Invoke-Checked ctest @('--preset',$preset,'--no-tests=error','-V','--output-junit',"$PWD/$build/ctest.xml")
+$compiler = (Get-Item (Get-Command cl.exe).Source).VersionInfo.FileVersion
+$reportArgs = @('tools/ci/ctest_report.py', $Configuration, '--compiler', $compiler)
+if ($VcpkgRoot) { $reportArgs += '--extended' }
+Invoke-Checked python $reportArgs
 $version = (Get-Content -Raw VERSION).Trim()
 $manifest = Get-Content -Raw "$build/generated/version.json" | ConvertFrom-Json
 $info = (Get-Item "$build/libs/core/OrbitSyncCoreTests.exe").VersionInfo
