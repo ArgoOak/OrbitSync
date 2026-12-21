@@ -50,7 +50,11 @@ endif()
 
 add_subdirectory(libs)
 
+option(ORBITSYNC_CONTRACTS "Enable JSON Schema contract tests with jsoncons" OFF)
 if(BUILD_TESTING)
+    if(ORBITSYNC_DESKTOP OR ORBITSYNC_CONTRACTS)
+        add_subdirectory(contracts/tests)
+    endif()
     add_subdirectory(tests/targets)
     add_test(NAME cmake.reject_mixed_qt
         COMMAND "${CMAKE_COMMAND}" -P "${PROJECT_SOURCE_DIR}/tests/desktop/RejectMixedQt.cmake")

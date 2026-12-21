@@ -21,6 +21,8 @@ jobs:
         run: |
           uv sync --locked --all-groups
           uv pip check
+      - name: Validate v1 data contracts and documentation
+        run: uv run --no-sync python -I contracts/tests/verify.py
       - name: Test the editable package
         run: uv run --no-sync python -I -m pytest -q python/tests
       - name: Build sdist and wheel and verify the installed entry points

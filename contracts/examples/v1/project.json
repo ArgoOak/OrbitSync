@@ -1,0 +1,48 @@
+{
+  "valid": {
+    "manifest": {
+      "format": "orbitsync-project",
+      "format_version": 1,
+      "project_id": "a8bdc3d7-9c22-4d81-a23a-d8ea9daa8b31",
+      "name": "Synthetic constellation",
+      "active_scenario": "scenario_001"
+    },
+    "unicode": {
+      "format": "orbitsync-project",
+      "format_version": 1,
+      "project_id": "a8bdc3d7-9c22-4d81-a23a-d8ea9daa8b31",
+      "name": "星座协同",
+      "active_scenario": "scenario_001"
+    }
+  },
+  "invalid": {
+    "blank-name": {
+      "format": "orbitsync-project",
+      "format_version": 1,
+      "project_id": "a8bdc3d7-9c22-4d81-a23a-d8ea9daa8b31",
+      "name": " ",
+      "active_scenario": "scenario_001"
+    },
+    "project-id": {
+      "format": "orbitsync-project",
+      "format_version": 1,
+      "project_id": "not-a-uuid",
+      "name": "Synthetic constellation",
+      "active_scenario": "scenario_001"
+    },
+    "scenario-path": {
+      "format": "orbitsync-project",
+      "format_version": 1,
+      "project_id": "a8bdc3d7-9c22-4d81-a23a-d8ea9daa8b31",
+      "name": "Synthetic constellation",
+      "active_scenario": "../other"
+    },
+    "boolean-version": {
+      "format": "orbitsync-project",
+      "format_version": true,
+      "project_id": "a8bdc3d7-9c22-4d81-a23a-d8ea9daa8b31",
+      "name": "Synthetic constellation",
+      "active_scenario": "scenario_001"
+    }
+  }
+}

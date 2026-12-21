@@ -17,11 +17,13 @@ orbitsync-engine = "orbitsync_engine.cli:main"
 [dependency-groups]
 dev = [
     {include-group = "test"},
+    {include-group = "contracts"},
     "ruff==0.17.8",
     "mypy==2.5.0",
     "clang-format==23.1.8",
 ]
 test = ["pytest==9.2.0"]
+contracts = ["jsonschema==4.26.0", "types-jsonschema==4.26.0.20261220", "rfc3339-validator==0.1.4"]
 research = [
     "numpy==2.5.5",
     "scipy==1.18.1",
