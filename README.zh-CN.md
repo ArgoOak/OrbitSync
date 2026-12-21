@@ -14,4 +14,12 @@
 - C++23 与 Qt Quick 负责 Windows 桌面，自研 QML 停靠组件和 OpenGL 视口。
 - 保留场景、种子与求解器配置，支持在离线环境回放已归档结果。
 
-目前可按[快速开始](docs/development/快速开始.md)构建 C++23 核心库并运行测试。桌面程序、示例工程及安装包将随里程碑交付。许可证见 [GPL-3.0-only](LICENSE)。
+按[快速开始](docs/development/快速开始.md)构建 C++23 核心库，或单独使用 Python 3.14 和 uv 安装计算引擎包。以下命令在工程根目录的 PowerShell 中执行。
+
+```powershell
+if (!(Test-Path .venv)) { uv venv --python 3.14 .venv }
+uv pip install --python .venv/Scripts/python.exe -e .
+.\.venv\Scripts\orbitsync-engine.exe info --json
+```
+
+当前 CLI 与 API 可查询引擎和解释器版本。调度算法、桌面程序、示例工程及安装包将随里程碑交付。许可证见 [GPL-3.0-only](LICENSE)。

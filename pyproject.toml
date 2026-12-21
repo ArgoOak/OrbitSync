@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orbitsync-engine"
+dynamic = ["version"]
+description = "Standalone Python entry points for the OrbitSync planning engine"
+requires-python = ">=3.14"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []
+
+[project.scripts]
+orbitsync-engine = "orbitsync_engine.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "python/src"}
+
+[tool.setuptools.packages.find]
+where = ["python/src"]
+include = ["orbitsync_engine", "orbitsync_engine.*"]
+namespaces = false
+
+[tool.setuptools.dynamic]
+version = {file = "VERSION"}
+
+[tool.uv]
+cache-keys = [
+    {file = "pyproject.toml"},
+    {file = "VERSION"},
+    {file = "python/src/orbitsync_engine/**/*.py"},
+]

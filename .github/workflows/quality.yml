@@ -49,6 +49,10 @@ jobs:
     needs: repository
     uses: ./.github/workflows/lint.yml
 
+  engine:
+    needs: repository
+    uses: ./.github/workflows/engine.yml
+
   windows:
     needs: repository
     if: needs.repository.outputs.windows == 'true'
@@ -58,7 +62,7 @@ jobs:
 
   summary:
     if: always()
-    needs: [repository, docs, lint, windows]
+    needs: [repository, docs, lint, engine, windows]
     runs-on: ubuntu-24.04
     permissions: {}
     timeout-minutes: 2
@@ -72,11 +76,12 @@ jobs:
           DOCS: ${{ needs.docs.result }}
           LINT: ${{ needs.lint.result }}
           REQUIRED: ${{ needs.repository.outputs.windows }}
+          ENGINE: ${{ needs.engine.result }}
           WINDOWS: ${{ needs.windows.result }}
           DOCS_ALLOWED: ${{ github.event_name == 'pull_request' && github.base_ref == 'develop' && !inputs.candidate }}
         run: |
-          echo "Repository $REPO / Docs $DOCS / Lint $LINT / Windows $WINDOWS (required=$REQUIRED)" >> "$GITHUB_STEP_SUMMARY"
-          test "$REPO:$DOCS:$LINT" = success:success:success
+          echo "Repository $REPO / Docs $DOCS / Lint $LINT / Engine $ENGINE / Windows $WINDOWS (required=$REQUIRED)" >> "$GITHUB_STEP_SUMMARY"
+          test "$REPO:$DOCS:$LINT:$ENGINE" = success:success:success:success
           case "$REQUIRED:$WINDOWS:$DOCS_ALLOWED" in
             true:success:true|true:success:false|false:skipped:true) ;;
             *) echo "::error::Missing or inconsistent Windows results"; exit 1 ;;

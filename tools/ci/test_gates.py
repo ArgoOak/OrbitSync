@@ -30,10 +30,10 @@ class GateTests(unittest.TestCase):
             return result.returncode == 0
 
     def test_quality(self) -> None:
-        ok = dict.fromkeys(("REPO", "DOCS", "LINT", "WINDOWS"), "success")
+        ok = dict.fromkeys(("REPO", "DOCS", "LINT", "ENGINE", "WINDOWS"), "success")
         ok.update(REQUIRED="true", DOCS_ALLOWED="false")
         self.assertTrue(self.gate("quality", **ok))
-        for key in ("REPO", "DOCS", "LINT", "WINDOWS"):
+        for key in ("REPO", "DOCS", "LINT", "ENGINE", "WINDOWS"):
             for result in ("failure", "cancelled", "skipped", ""):
                 self.assertFalse(self.gate("quality", **{**ok, key: result}), (key, result))
         self.assertFalse(self.gate("quality", **{**ok, "REQUIRED": ""}))
@@ -41,6 +41,7 @@ class GateTests(unittest.TestCase):
         self.assertFalse(self.gate("quality", **ok))
         ok.update(DOCS_ALLOWED="true")
         self.assertTrue(self.gate("quality", **ok))
+        self.assertFalse(self.gate("quality", **{**ok, "ENGINE": "skipped"}))
 
     def test_rejected_source(self) -> None:
         workflow = Path(".github/workflows/ci.yml").read_text(encoding="utf-8")

@@ -14,6 +14,14 @@ The design pairs a C++23 and Qt Quick desktop with a standalone Python engine. C
 
 ## What you can do today
 
-Explore the [architecture](docs/architecture/系统总体架构.md) and [validation plan](docs/testing/validation/技术验证计划.md). Follow the [build instructions](docs/development/快速开始.md) to compile the C++23 core library and run its consumer test on Windows. The desktop application, Python engine and installer are planned.
+Explore the [architecture](docs/architecture/系统总体架构.md) and [validation plan](docs/testing/validation/技术验证计划.md). Follow the [build instructions](docs/development/快速开始.md) to test the C++23 core library on Windows or install the standalone Python package with Python 3.14 and uv.
+
+```powershell
+if (!(Test-Path .venv)) { uv venv --python 3.14 .venv }
+uv pip install --python .venv/Scripts/python.exe -e .
+.\.venv\Scripts\orbitsync-engine.exe info --json
+```
+
+The package reports engine and Python versions through the CLI and API. Scheduling algorithms, the desktop application and the installer are planned.
 
 Original project code is licensed under [GPL-3.0-only](LICENSE). See [NOTICE](NOTICE) for scope.
