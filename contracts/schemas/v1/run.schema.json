@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "format",
+    "archive_version",
+    "run_id",
+    "project_id",
+    "scenario_id",
+    "seed",
+    "epoch_utc",
+    "time_scale",
+    "time_data_version",
+    "duration_s",
+    "frame",
+    "units"
+  ],
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "orbitsync-run"
+    },
+    "archive_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}|(?:run|demo)-[0-9]{1,20})$",
+      "not": {
+        "pattern": "\\n"
+      }
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$",
+      "not": {
+        "pattern": "\\n"
+      }
+    },
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]{0,63}$",
+      "not": {
+        "pattern": "\\n"
+      }
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "epoch_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "not": {
+        "pattern": "\\n"
+      },
+      "format": "date-time"
+    },
+    "time_scale": {
+      "type": "string",
+      "const": "UTC"
+    },
+    "time_data_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "frame": {
+      "enum": [
+        "TEME",
+        "GCRS",
+        "ITRS"
+      ]
+    },
+    "units": {
+      "type": "object",
+      "required": [
+        "distance",
+        "speed",
+        "angle",
+        "duration",
+        "data",
+        "rate"
+      ],
+      "properties": {
+        "distance": {
+          "type": "string",
+          "const": "m"
+        },
+        "speed": {
+          "type": "string",
+          "const": "m/s"
+        },
+        "angle": {
+          "type": "string",
+          "const": "rad"
+        },
+        "duration": {
+          "type": "string",
+          "const": "s"
+        },
+        "data": {
+          "type": "string",
+          "const": "Byte"
+        },
+        "rate": {
+          "type": "string",
+          "const": "bit/s"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

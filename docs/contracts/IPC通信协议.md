@@ -12,6 +12,8 @@ Qt 端创建受限 QLocalServer，QProcess 启动 Python 客户端。握手交�
 {"version":1,"type":"event","event":"archive.updated","run_id":"demo-1","sequence":9,"data":{"committed_event_id":120}}
 ```
 
+[v1 消息 Schema](../../contracts/schemas/v1/message.schema.json)限定五种互斥结构，见[正反例](../../contracts/examples/v1/message.json)。启动请求包含运行标识和种子，取消请求仅传运行标识。响应只能携带接单结果或运行相关错误之一。归档通知包含事件序号和已提交游标。握手、心跳和其他消息尚未纳入此版 Schema。
+
 请求与响应按 id 配对，错误含稳定 code、可重试标记及结构化参数。事件按会话、run_id 与 sequence 去重。心跳用于探活，不能替代作业终态。响应 accepted 仅说明接单。重连查询运行记录后再决定是否重试，尤其防止重复外部调用。
 
 V10 覆盖半包、粘包、非 ASCII、超限、重复启动、取消竞态和不兼容版本。大数组走数据文件，管道仅传索引与摘要。

@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "request_id": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}|r[0-9]{1,20})$",
+      "not": {
+        "pattern": "\\n"
+      }
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}|(?:run|demo)-[0-9]{1,20})$",
+      "not": {
+        "pattern": "\\n"
+      }
+    },
+    "counter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "type",
+        "id",
+        "method",
+        "params"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "request"
+        },
+        "id": { "$ref": "#/$defs/request_id" },
+        "method": {
+          "type": "string",
+          "const": "planning.start"
+        },
+        "params": {
+          "type": "object",
+          "required": [
+            "run_id",
+            "seed"
+          ],
+          "properties": {
+            "run_id": { "$ref": "#/$defs/run_id" },
+            "seed": { "$ref": "#/$defs/counter" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "type",
+        "id",
+        "method",
+        "params"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "request"
+        },
+        "id": { "$ref": "#/$defs/request_id" },
+        "method": {
+          "type": "string",
+          "const": "planning.cancel"
+        },
+        "params": {
+          "type": "object",
+          "required": [
+            "run_id"
+          ],
+          "properties": {
+            "run_id": { "$ref": "#/$defs/run_id" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "type",
+        "id",
+        "result"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "response"
+        },
+        "id": { "$ref": "#/$defs/request_id" },
+        "result": {
+          "type": "object",
+          "required": [
+            "run_id",
+            "accepted"
+          ],
+          "properties": {
+            "run_id": { "$ref": "#/$defs/run_id" },
+            "accepted": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "type",
+        "id",
+        "error"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "response"
+        },
+        "id": { "$ref": "#/$defs/request_id" },
+        "error": {
+          "type": "object",
+          "required": [
+            "code",
+            "retryable",
+            "params"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*-[0-9]{4}$",
+              "not": {
+                "pattern": "\\n"
+              }
+            },
+            "retryable": { "type": "boolean" },
+            "params": {
+              "type": "object",
+              "required": [
+                "run_id"
+              ],
+              "properties": {
+                "run_id": { "$ref": "#/$defs/run_id" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "type",
+        "event",
+        "run_id",
+        "sequence",
+        "data"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "event": {
+          "type": "string",
+          "const": "archive.updated"
+        },
+        "run_id": { "$ref": "#/$defs/run_id" },
+        "sequence": { "$ref": "#/$defs/counter" },
+        "data": {
+          "type": "object",
+          "required": [
+            "committed_event_id"
+          ],
+          "properties": {
+            "committed_event_id": { "$ref": "#/$defs/counter" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}
