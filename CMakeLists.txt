@@ -12,6 +12,12 @@ if(NOT orbit_version MATCHES "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]
     message(FATAL_ERROR "VERSION must contain major.minor.patch (0..65535, no leading zeros).")
 endif()
 
+option(ORBITSYNC_DESKTOP "Resolve the desktop Qt kit and vcpkg manifest" OFF)
+if(ORBITSYNC_DESKTOP)
+    include(cmake/DesktopDependencies.cmake)
+    orbitsync_prepare_desktop()
+endif()
+
 project(OrbitSync VERSION "${orbit_version}" LANGUAGES CXX RC)
 
 if(NOT WIN32 OR NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC"
@@ -30,3 +36,15 @@ configure_file(cmake/version.json.in "${orbit_generated}/version.json" @ONLY NEW
 
 include(CTest)
 add_subdirectory(libs)
+
+if(BUILD_TESTING)
+    add_test(NAME cmake.reject_mixed_qt
+        COMMAND "${CMAKE_COMMAND}" -P "${PROJECT_SOURCE_DIR}/tests/desktop/RejectMixedQt.cmake")
+endif()
+
+if(ORBITSYNC_DESKTOP)
+    orbitsync_find_desktop_dependencies()
+    if(BUILD_TESTING)
+        add_subdirectory(tests/desktop)
+    endif()
+endif()
