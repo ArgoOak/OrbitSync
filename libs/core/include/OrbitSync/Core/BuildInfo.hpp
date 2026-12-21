@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string_view>
+
 namespace OrbitSync::Core
 {
 struct BuildInfo
@@ -9,5 +11,6 @@ struct BuildInfo
     bool debugRuntime;
 };
 
+[[nodiscard]] std::string_view version() noexcept;
 [[nodiscard]] BuildInfo buildInfo() noexcept;
 }

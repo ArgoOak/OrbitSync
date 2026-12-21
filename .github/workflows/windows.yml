@@ -43,6 +43,7 @@ jobs:
           name: core-inputs
           path: |
             build/windows-msvc-release/libs/core/OrbitSyncCore.lib
+            build/windows-msvc-release/generated/version.json
             libs/core/include/OrbitSync/Core/*.hpp
             LICENSE
             NOTICE
