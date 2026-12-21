@@ -16,9 +16,10 @@
 
 按[快速开始](docs/development/快速开始.md)构建 C++23 核心库，或单独使用 Python 3.14 和 uv 安装计算引擎包。以下命令在工程根目录的 PowerShell 中执行。
 
+请使用项目专用的 `.venv`。同步会安装默认开发组并移除未选中的包。仅运行引擎或开展研究时，参见[依赖分组](docs/development/构建与依赖管理.md#python-包和依赖)。
+
 ```powershell
-if (!(Test-Path .venv)) { uv venv --python 3.14 .venv }
-uv pip install --python .venv/Scripts/python.exe -e .
+uv sync --locked
 .\.venv\Scripts\orbitsync-engine.exe info --json
 ```
 

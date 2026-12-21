@@ -29,6 +29,7 @@ TEXT = {
     ".yaml",
     ".json",
     ".toml",
+    ".lock",
     ".qml",
     ".js",
     ".ts",
