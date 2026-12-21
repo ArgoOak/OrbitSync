@@ -22,7 +22,8 @@ $configure = @('--fresh','--preset',$preset,'-DCMAKE_COMPILE_WARNING_AS_ERROR=ON
 if ($VcpkgRoot) {
     $env:VCPKG_ROOT = (Resolve-Path -LiteralPath $VcpkgRoot).Path
     $toolchain = Join-Path $env:VCPKG_ROOT 'scripts/buildsystems/vcpkg.cmake'
-    $configure += @('-DORBITSYNC_DIAGNOSTICS=ON', '-DORBITSYNC_CONTRACTS=ON', "-DCMAKE_TOOLCHAIN_FILE=$toolchain",
+    $configure += @('-DORBITSYNC_DIAGNOSTICS=ON', '-DORBITSYNC_CONTRACTS=ON',
+                    '-DORBITSYNC_GTEST=ON', "-DCMAKE_TOOLCHAIN_FILE=$toolchain",
                     '-DVCPKG_TARGET_TRIPLET=x64-windows', '-DVCPKG_HOST_TRIPLET=x64-windows')
 }
 Invoke-Checked cmake $configure

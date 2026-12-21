@@ -10,5 +10,11 @@
       "name": "vcpkg-cmake",
       "host": true
     }
-  ]
+  ],
+  "features": {
+    "tests": {
+      "description": "GoogleTest for the native test suite",
+      "dependencies": ["gtest"]
+    }
+  }
 }

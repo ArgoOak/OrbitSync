@@ -13,6 +13,11 @@ if(NOT orbit_version MATCHES "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]
 endif()
 
 option(ORBITSYNC_DESKTOP "Resolve the desktop Qt kit and vcpkg manifest" OFF)
+option(BUILD_TESTING "Build the testing tree" ON)
+option(ORBITSYNC_GTEST "Enable GoogleTest without requiring Qt" OFF)
+if(BUILD_TESTING AND (ORBITSYNC_DESKTOP OR ORBITSYNC_GTEST))
+    list(APPEND VCPKG_MANIFEST_FEATURES tests)
+endif()
 if(ORBITSYNC_DESKTOP)
     include(cmake/DesktopDependencies.cmake)
     orbitsync_prepare_desktop()
@@ -45,6 +50,10 @@ if(ORBITSYNC_DESKTOP)
     set(Qt6_DIR "${ORBITSYNC_QT_ROOT}/lib/cmake/Qt6")
     find_package(Qt6 6.12.1 EXACT CONFIG REQUIRED NO_DEFAULT_PATH
         COMPONENTS Core Gui Qml Quick QuickControls2 Network Sql Svg OpenGL)
+    if(BUILD_TESTING)
+        find_package(Qt6Test 6.12.1 EXACT CONFIG REQUIRED NO_DEFAULT_PATH
+            PATHS "${ORBITSYNC_QT_ROOT}/lib/cmake/Qt6Test")
+    endif()
     orbitsync_check_qt_targets()
 endif()
 
@@ -54,6 +63,9 @@ option(ORBITSYNC_CONTRACTS "Enable JSON Schema contract tests with jsoncons" OFF
 if(BUILD_TESTING)
     if(ORBITSYNC_DESKTOP OR ORBITSYNC_CONTRACTS)
         add_subdirectory(contracts/tests)
+    endif()
+    if(ORBITSYNC_DESKTOP OR ORBITSYNC_GTEST)
+        add_subdirectory(tests/core)
     endif()
     add_subdirectory(tests/targets)
     add_test(NAME cmake.reject_mixed_qt
