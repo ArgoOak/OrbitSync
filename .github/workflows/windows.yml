@@ -38,7 +38,7 @@ jobs:
       - name: Build with warnings as errors, run CTest and analyze Debug
         shell: pwsh
         run: ./tools/ci/windows.ps1 -Configuration ${{ matrix.config }} -VcpkgRoot build/vcpkg
-      - name: Keep CTest report
+      - name: Keep public CTest report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
