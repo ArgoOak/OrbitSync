@@ -112,12 +112,17 @@ class DeliveryTests(unittest.TestCase):
             for name in (
                 "LICENSE",
                 "NOTICE",
-                "libs/core/include/OrbitSync/Core/BuildInfo.hpp",
                 "build/windows-msvc-release/libs/core/OrbitSyncCore.lib",
             ):
                 with self.assertRaises(ValueError):
                     package(*args)
                 path = src / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"fixture")
+            for header in ("BuildInfo.hpp", "Error.hpp"):
+                with self.assertRaisesRegex(ValueError, f"Missing Core API: {header}"):
+                    package(*args)
+                path = src / "libs/core/include/OrbitSync/Core" / header
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(b"fixture")
             manifest = src / "build/windows-msvc-release/generated/version.json"
@@ -139,6 +144,7 @@ class DeliveryTests(unittest.TestCase):
             )
             with ZipFile(archive) as bundle:
                 self.assertEqual(bundle.read("version.json"), manifest.read_bytes())
+                self.assertEqual(bundle.read("include/OrbitSync/Core/Error.hpp"), b"fixture")
                 self.assertNotIn(".env", bundle.namelist())
                 self.assertEqual(bundle.read("VERSION.txt"), b"v0.1.0-rc.1\n" + b"a" * 40 + b"\n")
 

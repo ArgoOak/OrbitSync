@@ -22,8 +22,9 @@ def package(inputs: Path, output: Path, tag: str, commit: str) -> Path:
         "lib/OrbitSyncCore.lib": build / "libs/core/OrbitSyncCore.lib",
         **{f"include/OrbitSync/Core/{p.name}": p for p in core.glob("*.hpp")},
     }
-    if "include/OrbitSync/Core/BuildInfo.hpp" not in files:
-        raise ValueError("Missing Core API")
+    for header in ("BuildInfo.hpp", "Error.hpp"):
+        if f"include/OrbitSync/Core/{header}" not in files:
+            raise ValueError(f"Missing Core API: {header}")
     if any(not p.is_file() or p.is_symlink() or not p.stat().st_size for p in files.values()):
         raise ValueError("Incomplete SDK inputs")
     version = tag[1:].split("-", 1)[0]
