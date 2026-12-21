@@ -1,4 +1,7 @@
-param([Parameter(Mandatory)][ValidateSet('debug', 'release')][string]$Configuration)
+param(
+    [Parameter(Mandatory)][ValidateSet('debug', 'release')][string]$Configuration,
+    [string]$VcpkgRoot
+)
 $ErrorActionPreference = 'Stop'
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -15,7 +18,14 @@ function Invoke-Checked {
 Write-Host "Commit $env:GITHUB_SHA image $env:ImageOS $env:ImageVersion MSVC $env:VCToolsVersion preset $preset"
 Invoke-Checked cmake @('--version')
 Invoke-Checked ninja @('--version')
-Invoke-Checked cmake @('--fresh','--preset',$preset,'-DCMAKE_COMPILE_WARNING_AS_ERROR=ON')
+$configure = @('--fresh','--preset',$preset,'-DCMAKE_COMPILE_WARNING_AS_ERROR=ON')
+if ($VcpkgRoot) {
+    $env:VCPKG_ROOT = (Resolve-Path -LiteralPath $VcpkgRoot).Path
+    $toolchain = Join-Path $env:VCPKG_ROOT 'scripts/buildsystems/vcpkg.cmake'
+    $configure += @('-DORBITSYNC_DIAGNOSTICS=ON', "-DCMAKE_TOOLCHAIN_FILE=$toolchain",
+                    '-DVCPKG_TARGET_TRIPLET=x64-windows', '-DVCPKG_HOST_TRIPLET=x64-windows')
+}
+Invoke-Checked cmake $configure
 Invoke-Checked cmake @('--build','--preset',$preset)
 Invoke-Checked ctest @('--preset',$preset,'--no-tests=error','-V','--output-junit',"$PWD/$build/ctest.xml")
 $version = (Get-Content -Raw VERSION).Trim()
