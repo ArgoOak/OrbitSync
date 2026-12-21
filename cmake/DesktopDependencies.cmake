@@ -49,17 +49,14 @@ function(orbitsync_prepare_desktop)
     set(CMAKE_TOOLCHAIN_FILE "${toolchain}" CACHE FILEPATH "Desktop vcpkg toolchain")
 endfunction()
 
-function(orbitsync_find_desktop_dependencies)
+function(orbitsync_check_desktop_manifest)
     if(NOT VCPKG_MANIFEST_MODE OR NOT VCPKG_MANIFEST_DIR STREQUAL PROJECT_SOURCE_DIR
        OR NOT EXISTS "${VCPKG_INSTALLED_DIR}/x64-windows/share/vcpkg-cmake/vcpkg-port-config.cmake")
         message(FATAL_ERROR "Install the project vcpkg manifest with the desktop preset.")
     endif()
+endfunction()
 
-    # The shared kit loads QML plugins at runtime. Do not import unrelated private plugins.
-    set(QT_SKIP_AUTO_QML_PLUGIN_INCLUSION ON)
-    set(Qt6_DIR "${ORBITSYNC_QT_ROOT}/lib/cmake/Qt6")
-    find_package(Qt6 6.12.1 EXACT CONFIG REQUIRED NO_DEFAULT_PATH
-        COMPONENTS Core Gui Qml Quick QuickControls2 Network Sql Svg OpenGL)
+function(orbitsync_check_qt_targets)
     get_target_property(core_type Qt6::Core TYPE)
     if(NOT core_type STREQUAL "SHARED_LIBRARY")
         message(FATAL_ERROR "OrbitSync requires a shared Qt kit.")
