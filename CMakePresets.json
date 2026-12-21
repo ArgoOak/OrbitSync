@@ -37,6 +37,38 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo"
       }
+    },
+    {
+      "name": "windows-msvc-desktop",
+      "hidden": true,
+      "inherits": "windows-msvc",
+      "cacheVariables": {
+        "ORBITSYNC_DESKTOP": "ON",
+        "ORBITSYNC_QT_ROOT": {
+          "type": "PATH",
+          "value": "$env{ORBITSYNC_QT_ROOT}"
+        },
+        "ORBITSYNC_VCPKG_ROOT": {
+          "type": "PATH",
+          "value": "$env{VCPKG_ROOT}"
+        },
+        "VCPKG_TARGET_TRIPLET": "x64-windows",
+        "VCPKG_HOST_TRIPLET": "x64-windows"
+      }
+    },
+    {
+      "name": "windows-msvc-desktop-debug",
+      "inherits": "windows-msvc-desktop",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "windows-msvc-desktop-release",
+      "inherits": "windows-msvc-desktop",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
     }
   ],
   "buildPresets": [
@@ -51,6 +83,14 @@
     {
       "name": "windows-msvc-relwithdebinfo",
       "configurePreset": "windows-msvc-relwithdebinfo"
+    },
+    {
+      "name": "windows-msvc-desktop-debug",
+      "configurePreset": "windows-msvc-desktop-debug"
+    },
+    {
+      "name": "windows-msvc-desktop-release",
+      "configurePreset": "windows-msvc-desktop-release"
     }
   ],
   "testPresets": [
@@ -77,6 +117,26 @@
     {
       "name": "windows-msvc-relwithdebinfo",
       "configurePreset": "windows-msvc-relwithdebinfo",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "windows-msvc-desktop-debug",
+      "configurePreset": "windows-msvc-desktop-debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "windows-msvc-desktop-release",
+      "configurePreset": "windows-msvc-desktop-release",
       "output": {
         "outputOnFailure": true
       },
