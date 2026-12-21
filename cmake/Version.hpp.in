@@ -1,0 +1,8 @@
+#pragma once
+
+#include <string_view>
+
+namespace OrbitSync::Core
+{
+inline constexpr std::string_view PROJECT_VERSION_STRING = "@PROJECT_VERSION@";
+}

@@ -2,12 +2,14 @@
 
 #include <iostream>
 
-int main()
+int main(int argc, char* argv[])
 try
 {
     const auto info = OrbitSync::Core::buildInfo();
-    std::cout << "C++=" << info.cppStandard << " MSVC=" << info.compilerVersion
-              << " debugRuntime=" << std::boolalpha << info.debugRuntime << '\n';
+    const auto version = OrbitSync::Core::version();
+    std::cout << "Version=" << version << " C++=" << info.cppStandard
+              << " MSVC=" << info.compilerVersion << " debugRuntime=" << std::boolalpha
+              << info.debugRuntime << '\n';
 
 #ifdef _DEBUG
     constexpr bool EXPECT_DEBUG = true;
@@ -17,7 +19,7 @@ try
     const bool matches = info.cppStandard == __cplusplus && info.cppStandard >= 202302L
                          && info.compilerVersion == _MSC_FULL_VER
                          && info.debugRuntime == EXPECT_DEBUG;
-    return matches ? 0 : 1;
+    return matches && argc == 2 && version == argv[1] ? 0 : 1;
 }
 catch (...)
 {

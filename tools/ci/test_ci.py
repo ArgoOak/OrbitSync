@@ -98,6 +98,17 @@ class DeliveryTests(unittest.TestCase):
                 path = src / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(b"fixture")
+            manifest = src / "build/windows-msvc-release/generated/version.json"
+            manifest.parent.mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError, "Incomplete SDK"):
+                package(*args)
+            manifest.write_text(
+                '{"product":"OrbitSync","version":"0.1.0","windowsVersion":"0.1.0.0"}',
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "Release tag"):
+                package(src, out, "v0.1.1", args[3])
+            self.assertFalse(out.exists())
             (src / ".env").write_bytes(b"not distributed")
             archive = package(*args)
             self.assertEqual(
@@ -105,6 +116,7 @@ class DeliveryTests(unittest.TestCase):
                 hashlib.sha256(archive.read_bytes()).hexdigest(),
             )
             with ZipFile(archive) as bundle:
+                self.assertEqual(bundle.read("version.json"), manifest.read_bytes())
                 self.assertNotIn(".env", bundle.namelist())
                 self.assertEqual(bundle.read("VERSION.txt"), b"v0.1.0-rc.1\n" + b"a" * 40 + b"\n")
 
