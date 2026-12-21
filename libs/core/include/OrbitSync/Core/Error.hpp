@@ -12,7 +12,9 @@ enum class ErrorCode : std::uint16_t
 {
     Unknown = 0,
     MissingInput = 1001,
-    InvalidFormat = 1002
+    InvalidFormat = 1002,
+    LogUnavailable = 1101,
+    LogWriteFailed = 1102
 };
 
 struct ErrorInfo
