@@ -44,12 +44,5 @@ if ($Configuration -eq 'debug') {
     $tidy = "$vs\VC\Tools\Llvm\x64\bin\clang-tidy.exe"
     if (!(Test-Path -LiteralPath $tidy)) { $tidy = (Get-Command clang-tidy.exe).Source }
     Invoke-Checked $tidy @('--version')
-    $root = (Get-Location).Path + '\'
-    $units = @(Get-Content -Raw "$build/compile_commands.json" | ConvertFrom-Json |
-        ForEach-Object { $_.file } | Where-Object { $_ -match '\.(cpp|cc|cxx)$' -and [IO.Path]::GetFullPath($_).StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -and $_ -notmatch '[/\\](third_party|build|vcpkg_installed)[/\\]' })
-    if (!$units.Count) { throw 'No maintained C++ translation unit to analyze' }
-    # LLVM 22's cl driver does not understand MSVC's -std:c++23 spelling.
-    foreach ($unit in $units) {
-        Invoke-Checked $tidy @('-p', $build, '--extra-arg=/std:c++latest', $unit)
-    }
+    Invoke-Checked python @('tools/ci/lint.py', '--tidy-build', $build, '--clang-tidy', $tidy)
 }

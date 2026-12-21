@@ -12,11 +12,11 @@
 4. [Python 包入口](tasks/M01/M01-T006.md)已在工程外完成安装和导入验证。[锁定环境](tasks/M01/M01-T007.md)已在本地验证六种安装组合和锁文件异常。
 5. [统一错误类型](tasks/M01/M01-T008.md)已验证缺失字段和非法格式的区分。[桌面日志](tasks/M01/M01-T009.md)已验证异步写入、脱敏、轮替及关闭刷新。
 6. [计算日志](tasks/M01/M01-T010.md)已验证运行标识关联、取消追溯和标准流隔离。[基础数据契约](tasks/M01/M01-T011.md)已在 Python 和 C++ 双配置上核对 174 个样例。
-7. [测试入口](tasks/M01/M01-T012.md)已验证 CTest、GoogleTest、Qt Test 和 pytest 的成功与失败路径。下一步为 [M01-T013 质量检查](tasks/M01/M01-T013.md)。[DB-002 技术基线提案](../overview/技术栈总览.md)待确认，沿用 DB-001 的架构决策。
+7. [测试入口](tasks/M01/M01-T012.md)已验证 CTest、GoogleTest、Qt Test 和 pytest 的成功与失败路径。[质量检查](tasks/M01/M01-T013.md)已验证维护范围、排除目录和只读失败行为。下一步为 [M01-T014 Windows CI](tasks/M01/M01-T014.md)。[DB-002 技术基线提案](../overview/技术栈总览.md)待确认，沿用 DB-001 的架构决策。
 
 ## 已有证据与限制
 
-M00 在主机、虚拟机和 Windows CI 上验证了独立样例，vcpkg 默认缓存复测通过。桌面应用、数学模型、实验及产品安装包均待完成。[质量检查](tasks/M01/M01-T013.md)与 [Windows CI](tasks/M01/M01-T014.md)已配置并完成当前范围的本地验证。已有同仓库 PR 合入 `develop`，`develop` 直合 `master` 的测试 PR 被拦截。后续按[持续集成与发布流程](../deployment/持续集成与发布流程.md)继续验证 Fork、候选制品及新增检查。
+M00 在主机、虚拟机和 Windows CI 上验证了独立样例，vcpkg 默认缓存复测通过。桌面应用、数学模型、实验及产品安装包均待完成。Windows CI 已完成当前范围的本地验证。已有同仓库 PR 合入 `develop`，`develop` 直合 `master` 的测试 PR 被拦截。后续按[持续集成与发布流程](../deployment/持续集成与发布流程.md)继续验证 Fork、候选制品及新增检查。
 
 继续工作前检查 git status 与当前提交，查阅目标目录规则和任务记录。技术障碍同步至[风险表](RISKS.md)。
 
