@@ -57,7 +57,7 @@
 - [对比算法与消融实验](algorithms/对比算法与消融实验.md)
 - [数学建模任务说明](algorithms/数学建模任务说明.md)
 - [算法体系总览](algorithms/算法体系总览.md)
-- [统一符号与变量定义](algorithms/统一符号与变量定义.md)
+- [统一符号与变量定义](algorithms/统一符号与变量定义.md) · [两星一站输入](../examples/two_satellites.json) · [Python 索引](../python/src/orbitsync_engine/domain/indices.py) · [核对测试](../python/tests/test_indices.py)
 - [评价指标定义](algorithms/评价指标定义.md)
 
 ## 数据契约
