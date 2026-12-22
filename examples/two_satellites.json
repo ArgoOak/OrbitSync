@@ -1,0 +1,13 @@
+{
+  "axes": {
+    "satellites": ["sat-B", "sat-A"],
+    "tasks": ["task-1", "task-2"],
+    "stations": ["station-A"],
+    "slots": ["slot-1"]
+  },
+  "demands": [
+    {"satellite": "sat-B", "task": "task-2", "station": "station-A", "slot": "slot-1", "data_bytes": 8},
+    {"satellite": "sat-A", "task": "task-1", "station": "station-A", "slot": "slot-1", "data_bytes": 8}
+  ],
+  "capacity_bytes": 8
+}
